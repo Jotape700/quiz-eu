@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado do Quiz</title>
+</head>
+<body>
+
+    <h1>Resultado do Quiz</h1>
+    <hr>
+
+    <p id="pontuacao"></p>
+
+    <h2>Mensagem bônus:</h2>
+    <p id="mensagem"></p>
+
+    <br>
+    <a href="index.html">Voltar ao início</a>
+
+    <script>
+        const resultado = JSON.parse(localStorage.getItem("resultadoQuiz"));
+
+        if (resultado) {
+            document.getElementById("pontuacao").innerText =
+                `Pontuação final: ${resultado.pontos} pontos`;
+
+            document.getElementById("mensagem").innerText =
+                resultado.mensagem || "Nenhuma mensagem foi deixada.";
+        } else {
+            document.getElementById("pontuacao").innerText =
+                "Nenhum resultado encontrado.";
+        }
+    </script>
+
+</body>
+</html>
